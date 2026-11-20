@@ -22,6 +22,9 @@ pick a programming topic right in Telegram and choose how you want to study:
 | ✅ **Success rate** | How many correct and wrong answers you gave in quizzes, with a percentage.                                   |
 | 📈 **Progress**     | How many questions of each topic you have already completed, e.g. _Python: 12 of 30_.                        |
 
+Besides the quizzes, you can simply write any programming question to the bot,
+and the **AI tutor** (Google Gemini) will answer it.
+
 ### Topics
 
 - Python
@@ -35,8 +38,9 @@ pick a programming topic right in Telegram and choose how you want to study:
 | Feature                                                                 | Status     |
 | ----------------------------------------------------------------------- | ---------- |
 | Bot created and customised in BotFather (avatar, description, commands) | ✅ Done    |
-| `/start` — greeting depending on the time of day                        | ✅ Done    |
+| `/start` — greeting with the user's name, depending on the time of day  | ✅ Done    |
 | `/about` — information about the bot and the content source             | ✅ Done    |
+| AI tutor — answers programming questions with Google Gemini             | ✅ Done    |
 | Topic selection                                                         | 🚧 Planned |
 | Quiz mode                                                               | 🚧 Planned |
 | Theory mode                                                             | 🚧 Planned |
@@ -46,15 +50,16 @@ pick a programming topic right in Telegram and choose how you want to study:
 
 ## Technologies
 
-| Technology                                                | Purpose                                               |
-| --------------------------------------------------------- | ----------------------------------------------------- |
-| [Python 3.11+](https://www.python.org/)                   | Programming language                                  |
-| [aiogram 3](https://docs.aiogram.dev/)                    | Asynchronous framework for Telegram bots              |
-| [asyncio](https://docs.python.org/3/library/asyncio.html) | Asynchronous processing of user messages              |
-| [python-dotenv](https://pypi.org/project/python-dotenv/)  | Loading the bot token from the `.env` file            |
-| [MongoDB](https://www.mongodb.com/)                       | Database for questions, users and answers _(planned)_ |
-| [Motor](https://motor.readthedocs.io/)                    | Asynchronous MongoDB driver for Python _(planned)_    |
-| Telegram Bot API (long polling)                           | Receiving updates from Telegram                       |
+| Technology                                                   | Purpose                                                    |
+| ------------------------------------------------------------ | ---------------------------------------------------------- |
+| [Python 3.11+](https://www.python.org/)                      | Programming language                                       |
+| [aiogram 3](https://docs.aiogram.dev/)                       | Asynchronous framework for Telegram bots                   |
+| [asyncio](https://docs.python.org/3/library/asyncio.html)    | Asynchronous processing of user messages                   |
+| [python-dotenv](https://pypi.org/project/python-dotenv/)     | Loading the bot token and the API key from the `.env` file |
+| [Google Gemini API](https://ai.google.dev/) (`google-genai`) | AI tutor that answers programming questions                |
+| [MongoDB](https://www.mongodb.com/)                          | Database for questions, users and answers _(planned)_      |
+| [Motor](https://motor.readthedocs.io/)                       | Asynchronous MongoDB driver for Python _(planned)_         |
+| Telegram Bot API (long polling)                              | Receiving updates from Telegram                            |
 
 ### Planned data model
 
@@ -94,28 +99,33 @@ devquiz_bot/
    ```
 
 4. Create a bot with [@BotFather](https://t.me/BotFather) and copy its token.
-5. Create a `.env` file next to `main.py` (use `.env.example` as a template):
+5. Get a free API key in [Google AI Studio](https://aistudio.google.com/apikey).
+6. Create a `.env` file next to `main.py` (use `.env.example` as a template):
 
    ```
    BOT_TOKEN=your_token_from_BotFather
+   GEMINI_API_KEY=your_key_from_Google_AI_Studio
+   GEMINI_MODEL=gemini-3.1-flash-lite
    ```
 
-6. Run the bot:
+7. Run the bot:
 
    ```
    python main.py
    ```
 
-7. Open the bot in Telegram and press **Start**.
+8. Open the bot in Telegram, press **Start** and ask a programming question.
 
-> The `.env` file contains the secret token and is excluded from the repository by `.gitignore`.
+> The `.env` file contains the secret token and the API key and is excluded from the repository by `.gitignore`.
+> Neither of them is written in the code: `main.py` reads them with `load_dotenv()` and `os.getenv()`.
 
 ## Commands
 
-| Command  | Description                      |
-| -------- | -------------------------------- |
-| `/start` | Start the bot and get a greeting |
-| `/about` | About the bot                    |
+| Command    | Description                                     |
+| ---------- | ----------------------------------------------- |
+| `/start`   | Start the bot and get a greeting with your name |
+| `/about`   | About the bot                                   |
+| _any text_ | Ask the AI tutor a programming question         |
 
 ## Content and credits
 
