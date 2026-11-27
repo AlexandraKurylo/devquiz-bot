@@ -1,13 +1,16 @@
 import asyncio
 import html
+import json
 import os
+import random
 from datetime import datetime
+from pathlib import Path
 
 from aiogram import Bot, Dispatcher, F
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
-from aiogram.filters import Command, CommandStart
-from aiogram.types import Message
+from aiogram.filters import Command, CommandStart, or_f
+from aiogram.types import BotCommand, Message
 from dotenv import find_dotenv, load_dotenv
 from google import genai
 from google.genai import types
@@ -17,6 +20,8 @@ load_dotenv(find_dotenv())
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
+
+ALLOWED_UPDATES = ["message", "edited_message"]
 
 TELEGRAM_MESSAGE_LIMIT = 4096
 AI_TIMEOUT_SECONDS = 60
@@ -30,8 +35,45 @@ AI_INSTRUCTION = (
     "If the question is not about programming, politely say that you only help with programming."
 )
 
+BOT_COMMANDS = [
+    BotCommand(command="start", description="Start the bot"),
+    BotCommand(command="topics", description="List of topics"),
+    BotCommand(command="quiz", description="Random quiz question"),
+    BotCommand(command="theory", description="Random theory card"),
+    BotCommand(command="help", description="How to use the bot"),
+    BotCommand(command="about", description="About the bot"),
+]
+
+QUIZ_WORDS = {"quiz", "test", "квіз", "тест"}
+THEORY_WORDS = {"theory", "теорія"}
+TOPICS_WORDS = {"topics", "теми"}
+GREETING_WORDS = {"hi", "hello", "hey", "привіт"}
+
+TOPIC_WORDS = {
+    "python": "Python",
+    "javascript": "JavaScript",
+    "js": "JavaScript",
+    "react": "React",
+    "sql": "SQL / Databases",
+    "databases": "SQL / Databases",
+    "node": "Node.js",
+    "node.js": "Node.js",
+    "nodejs": "Node.js",
+}
+
+QUESTIONS_FILE = Path(__file__).parent / "questions.json"
+
 dp = Dispatcher()
 ai_client = None
+
+
+def load_questions():
+    """Reads the quiz questions from questions.json."""
+    with open(QUESTIONS_FILE, encoding="utf-8") as file:
+        return json.load(file)
+
+
+QUESTIONS = load_questions()
 
 
 def get_greeting():
@@ -44,14 +86,52 @@ def get_greeting():
     return "Good evening"
 
 
+def pick_question(topic=None):
+    """Returns a random question, from one topic or from all of them."""
+    if topic is None:
+        return random.choice(QUESTIONS)
+    return random.choice([q for q in QUESTIONS if q["topic"] == topic])
+
+
+async def send_quiz(message: Message, question):
+    """Sends a question as a Telegram quiz poll."""
+    await message.answer_poll(
+        question=f"[{question['topic']}] {question['question']}",
+        options=question["options"],
+        type="quiz",
+        correct_option_id=question["correct_option"],
+        explanation=question["explanation"],
+        is_anonymous=False,
+    )
+
+
 @dp.message(CommandStart())
 async def start(message: Message):
-    """Handler 1: greets the sender by name."""
+    """Greets the sender by name and explains what to do next."""
     await message.answer(
         f"{get_greeting()}, {html.escape(message.from_user.first_name)}! 👋\n"
-        "What are we studying today?\n\n"
-        "Ask me any programming question, for example:\n"
-        "<i>What is the difference between a list and a tuple in Python?</i>"
+        "<b>What are we studying today?</b>\n\n"
+        "Type a topic: <i>Python, JavaScript, React, SQL</i> or <i>Node.js</i>, "
+        "and I'll send you a quiz question.\n"
+        "You can also open the <b>Menu</b> or just ask me any programming question."
+    )
+
+
+@dp.message(Command("help"))
+async def help_command(message: Message):
+    """Lists the commands and the words the bot understands."""
+    await message.answer(
+        "<b>Commands</b>\n"
+        "/topics — list of topics\n"
+        "/quiz — random quiz question\n"
+        "/theory — random theory card\n"
+        "/about — about the bot\n\n"
+        "<b>Words I understand</b>\n"
+        "quiz, test, квіз, тест — quiz question\n"
+        "theory, теорія — theory card\n"
+        "topics, теми — list of topics\n"
+        "python, js, react, sql, node — quiz on this topic\n\n"
+        "Any other text is a question for the AI tutor."
     )
 
 
@@ -66,6 +146,69 @@ async def about(message: Message):
     )
 
 
+@dp.message(or_f(Command("topics"), F.text.lower().in_(TOPICS_WORDS)))
+async def topics(message: Message):
+    """Shows the topics and how many questions each has."""
+    counts = {}
+    for question in QUESTIONS:
+        counts[question["topic"]] = counts.get(question["topic"], 0) + 1
+
+    lines = [f"• {topic}: {count} questions" for topic, count in counts.items()]
+    await message.answer(
+        "<b>Topics</b>\n"
+        + "\n".join(lines)
+        + "\n\nType a topic name to get a quiz question."
+    )
+
+
+@dp.message(or_f(Command("quiz"), F.text.lower().in_(QUIZ_WORDS)))
+async def quiz(message: Message):
+    """Sends a random quiz question from any topic."""
+    await send_quiz(message, pick_question())
+
+
+@dp.message(F.text.lower().in_(set(TOPIC_WORDS)))
+async def quiz_by_topic(message: Message):
+    """Sends a quiz question from the topic the user typed."""
+    topic = TOPIC_WORDS[message.text.lower()]
+    await send_quiz(message, pick_question(topic))
+
+
+@dp.message(F.text.lower().in_(THEORY_WORDS))
+@dp.message(Command("theory"))
+async def theory(message: Message):
+    """Shows a random question together with its answer."""
+    question = pick_question()
+    answer = question["options"][question["correct_option"]]
+    await message.answer(
+        f"<b>📖 {html.escape(question['topic'])}</b>\n\n"
+        f"<b>Question:</b> {html.escape(question['question'])}\n\n"
+        f"<b>Answer:</b> {html.escape(answer)}\n\n"
+        f"<i>{html.escape(question['explanation'])}</i>"
+    )
+
+
+@dp.message(F.text.lower().in_(GREETING_WORDS))
+async def greeting(message: Message):
+    """Answers a greeting word."""
+    await message.answer(
+        f"{get_greeting()}, {html.escape(message.from_user.first_name)}! "
+        "What are we studying today?"
+    )
+
+
+@dp.message(F.text.lower().contains("thank") | F.text.lower().contains("дякую"))
+async def thanks(message: Message):
+    """Answers a thank-you message."""
+    await message.answer("You're welcome! Keep coding 💙")
+
+
+@dp.message(F.text.startswith("/"))
+async def unknown_command(message: Message):
+    """Answers a command the bot does not know."""
+    await message.answer("I don't know this command. Open /help to see what I can do.")
+
+
 async def ask_ai(question):
     """Sends the question to Gemini and returns the text of the answer."""
     response = await ai_client.aio.models.generate_content(
@@ -76,9 +219,8 @@ async def ask_ai(question):
     return response.text
 
 
-@dp.message(F.text)
-async def chat_with_ai(message: Message):
-    """Handler 2: sends the user's text to the AI and replies with its answer."""
+async def reply_with_ai(message: Message, intro=""):
+    """Sends the message text to the AI and replies with its answer."""
     print(f"Question from {message.from_user.first_name}: {message.text}")
     await message.bot.send_chat_action(message.chat.id, "typing")
 
@@ -97,10 +239,25 @@ async def chat_with_ai(message: Message):
         if not answer:
             answer = "I have nothing to say about this!"
 
+    answer = intro + answer
     for start_index in range(0, len(answer), TELEGRAM_MESSAGE_LIMIT):
-        await message.answer(
+        await message.reply(
             answer[start_index : start_index + TELEGRAM_MESSAGE_LIMIT], parse_mode=None
         )
+
+
+@dp.edited_message(F.text)
+async def edited_question(message: Message):
+    """Answers again when the user edits a question."""
+    await reply_with_ai(
+        message, intro="✏️ You edited the question, here is the new answer:\n\n"
+    )
+
+
+@dp.message(F.text)
+async def chat_with_ai(message: Message):
+    """Any other text is a question for the AI tutor."""
+    await reply_with_ai(message)
 
 
 async def main():
@@ -114,8 +271,11 @@ async def main():
     ai_client = genai.Client(api_key=GEMINI_API_KEY)
     bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 
+    await bot.delete_webhook(drop_pending_updates=True)
+    await bot.set_my_commands(BOT_COMMANDS)
+
     print(f"Bot is running with the model {GEMINI_MODEL}. Press Ctrl+C to stop.")
-    await dp.start_polling(bot)
+    await dp.start_polling(bot, allowed_updates=ALLOWED_UPDATES)
 
 
 if __name__ == "__main__":

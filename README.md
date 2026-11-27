@@ -35,31 +35,36 @@ and the **AI tutor** (Google Gemini) will answer it.
 
 ## Features
 
-| Feature                                                                 | Status     |
-| ----------------------------------------------------------------------- | ---------- |
-| Bot created and customised in BotFather (avatar, description, commands) | ✅ Done    |
-| `/start` — greeting with the user's name, depending on the time of day  | ✅ Done    |
-| `/about` — information about the bot and the content source             | ✅ Done    |
-| AI tutor — answers programming questions with Google Gemini             | ✅ Done    |
-| Topic selection                                                         | 🚧 Planned |
-| Quiz mode                                                               | 🚧 Planned |
-| Theory mode                                                             | 🚧 Planned |
-| Success rate                                                            | 🚧 Planned |
-| Progress                                                                | 🚧 Planned |
-| Storing questions and answers in MongoDB                                | 🚧 Planned |
+| Feature                                                                           | Status     |
+| --------------------------------------------------------------------------------- | ---------- |
+| Bot created and customised in BotFather (avatar, description, commands)           | ✅ Done    |
+| `/start` — greeting with the user's name, depending on the time of day            | ✅ Done    |
+| `/about` — information about the bot and the content source                       | ✅ Done    |
+| AI tutor — answers programming questions with Google Gemini                       | ✅ Done    |
+| Menu of commands set from the code (`set_my_commands`)                            | ✅ Done    |
+| Reactions to words in messages (magic filters)                                    | ✅ Done    |
+| Only message and edited message updates are received; missed messages are skipped | ✅ Done    |
+| Edited question — the AI answers the new version                                  | ✅ Done    |
+| Topic selection — type a topic name to get a question on it                       | ✅ Done    |
+| Quiz mode — random question as a Telegram quiz poll                               | ✅ Done    |
+| Theory mode — random question with the answer and explanation                     | ✅ Done    |
+| Success rate                                                                      | 🚧 Planned |
+| Progress                                                                          | 🚧 Planned |
+| Storing questions and answers in MongoDB                                          | 🚧 Planned |
 
 ## Technologies
 
-| Technology                                                   | Purpose                                                    |
-| ------------------------------------------------------------ | ---------------------------------------------------------- |
-| [Python 3.11+](https://www.python.org/)                      | Programming language                                       |
-| [aiogram 3](https://docs.aiogram.dev/)                       | Asynchronous framework for Telegram bots                   |
-| [asyncio](https://docs.python.org/3/library/asyncio.html)    | Asynchronous processing of user messages                   |
-| [python-dotenv](https://pypi.org/project/python-dotenv/)     | Loading the bot token and the API key from the `.env` file |
-| [Google Gemini API](https://ai.google.dev/) (`google-genai`) | AI tutor that answers programming questions                |
-| [MongoDB](https://www.mongodb.com/)                          | Database for questions, users and answers _(planned)_      |
-| [Motor](https://motor.readthedocs.io/)                       | Asynchronous MongoDB driver for Python _(planned)_         |
-| Telegram Bot API (long polling)                              | Receiving updates from Telegram                            |
+| Technology                                                                                 | Purpose                                                                      |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| [Python 3.11+](https://www.python.org/)                                                    | Programming language                                                         |
+| [aiogram 3](https://docs.aiogram.dev/)                                                     | Asynchronous framework for Telegram bots                                     |
+| [asyncio](https://docs.python.org/3/library/asyncio.html)                                  | Asynchronous processing of user messages                                     |
+| [python-dotenv](https://pypi.org/project/python-dotenv/)                                   | Loading the bot token and the API key from the `.env` file                   |
+| [Google Gemini API](https://ai.google.dev/) (`google-genai`)                               | AI tutor that answers programming questions                                  |
+| [MongoDB](https://www.mongodb.com/)                                                        | Database for questions, users and answers _(planned)_                        |
+| [Motor](https://motor.readthedocs.io/)                                                     | Asynchronous MongoDB driver for Python _(planned)_                           |
+| Telegram Bot API (long polling)                                                            | Receiving updates from Telegram (`allowed_updates`: message, edited_message) |
+| [Magic filters](https://docs.aiogram.dev/en/dev-3.x/dispatcher/filters/magic_filters.html) | Choosing a handler by the words in a message                                 |
 
 ### Planned data model
 
@@ -76,6 +81,7 @@ Success rate and Progress are calculated from the `answers` collection.
 ```
 devquiz_bot/
 ├── main.py            # Bot entry point: handlers and polling
+├── questions.json     # Quiz questions: 5 topics, 10 questions each
 ├── requirements.txt   # Python dependencies
 ├── .env.example       # Example of the environment file
 ├── .gitignore
@@ -121,11 +127,30 @@ devquiz_bot/
 
 ## Commands
 
-| Command    | Description                                     |
-| ---------- | ----------------------------------------------- |
-| `/start`   | Start the bot and get a greeting with your name |
-| `/about`   | About the bot                                   |
-| _any text_ | Ask the AI tutor a programming question         |
+The commands appear in the bot's **Menu** button: the bot sets them itself on start.
+
+| Command   | Description                                          |
+| --------- | ---------------------------------------------------- |
+| `/start`  | Start the bot and get a greeting with your name      |
+| `/topics` | List of topics with the number of questions          |
+| `/quiz`   | Random quiz question as a Telegram quiz poll         |
+| `/theory` | Random theory card: question, answer and explanation |
+| `/help`   | Commands and words the bot understands               |
+| `/about`  | About the bot                                        |
+
+## Words the bot understands
+
+| Words in the message                                                 | What the bot does                    |
+| -------------------------------------------------------------------- | ------------------------------------ |
+| quiz, test, квіз, тест                                               | Sends a random quiz question         |
+| theory, теорія                                                       | Sends a random theory card           |
+| topics, теми                                                         | Shows the list of topics             |
+| python, javascript, js, react, sql, databases, node, node.js, nodejs | Sends a quiz question on this topic  |
+| hi, hello, hey, привіт                                               | Greets you                           |
+| a message with _thank_ or _дякую_                                    | Says "You're welcome!"               |
+| an unknown command, e.g. `/hello`                                    | Suggests opening `/help`             |
+| any other text                                                       | The AI tutor answers it              |
+| an edited question                                                   | The AI tutor answers the new version |
 
 ## Content and credits
 

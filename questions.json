@@ -1,0 +1,702 @@
+[
+  {
+    "topic": "Python",
+    "number": 1,
+    "question": "What is the result of type([])?",
+    "options": [
+      "<class 'dict'>",
+      "<class 'array'>",
+      "<class 'tuple'>",
+      "<class 'list'>"
+    ],
+    "correct_option": 3,
+    "explanation": "Square brackets create a list, so type([]) returns <class 'list'>.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Python",
+    "number": 2,
+    "question": "Which of these built-in types is immutable?",
+    "options": [
+      "list",
+      "set",
+      "tuple",
+      "dict"
+    ],
+    "correct_option": 2,
+    "explanation": "A tuple cannot be changed after it is created. Lists, dicts and sets are mutable.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Python",
+    "number": 3,
+    "question": "What does a function return if it has no return statement?",
+    "options": [
+      "0",
+      "None",
+      "False",
+      "An empty string"
+    ],
+    "correct_option": 1,
+    "explanation": "Every Python function returns None by default when there is no return statement.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Python",
+    "number": 4,
+    "question": "What is the purpose of the __init__ method in a class?",
+    "options": [
+      "It is called when the program ends",
+      "It makes the class abstract",
+      "It deletes an object",
+      "It initializes the attributes of a new object"
+    ],
+    "correct_option": 3,
+    "explanation": "__init__ is the constructor: it runs when a new instance is created and sets its attributes.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Python",
+    "number": 5,
+    "question": "What happens to an attribute named self.__grades inside a class Student?",
+    "options": [
+      "It becomes a protected attribute",
+      "It becomes a class attribute",
+      "Its name is changed to _Student__grades",
+      "It becomes completely inaccessible"
+    ],
+    "correct_option": 2,
+    "explanation": "Double underscore triggers name mangling: Python renames it to _Student__grades, so it is hidden but still reachable through the new name.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Python",
+    "number": 6,
+    "question": "Which block of try/except runs only if no exception was raised?",
+    "options": [
+      "else",
+      "finally",
+      "except",
+      "raise"
+    ],
+    "correct_option": 0,
+    "explanation": "The else block runs only when the try block finished without errors.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Python",
+    "number": 7,
+    "question": "Which block of try/except always runs, whether there was an error or not?",
+    "options": [
+      "pass",
+      "finally",
+      "else",
+      "except"
+    ],
+    "correct_option": 1,
+    "explanation": "finally always runs, so it is used for cleanup such as closing files.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Python",
+    "number": 8,
+    "question": "What does asyncio.gather() do?",
+    "options": [
+      "Runs coroutines one after another",
+      "Creates a new thread for each coroutine",
+      "Runs coroutines concurrently and returns their results",
+      "Cancels all running tasks"
+    ],
+    "correct_option": 2,
+    "explanation": "gather() runs several awaitables concurrently and returns a list of results in the same order as they were passed.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Python",
+    "number": 9,
+    "question": "What is the difference between == and is?",
+    "options": [
+      "== compares values, is compares object identity",
+      "There is no difference",
+      "== compares identity, is compares values",
+      "is works only with numbers"
+    ],
+    "correct_option": 0,
+    "explanation": "== checks whether two values are equal; is checks whether both names point to the same object.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Python",
+    "number": 10,
+    "question": "What is the result of [x * 2 for x in range(3)]?",
+    "options": [
+      "[1, 2, 3]",
+      "[2, 4, 6]",
+      "[0, 2, 4]",
+      "[0, 1, 2]"
+    ],
+    "correct_option": 2,
+    "explanation": "range(3) gives 0, 1, 2, and each number is multiplied by 2.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "JavaScript",
+    "number": 1,
+    "question": "Which keyword declares a block-scoped variable that cannot be reassigned?",
+    "options": [
+      "static",
+      "var",
+      "let",
+      "const"
+    ],
+    "correct_option": 3,
+    "explanation": "const is block-scoped and cannot be reassigned, although objects it points to can still change.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "JavaScript",
+    "number": 2,
+    "question": "What is the result of typeof null?",
+    "options": [
+      "\"number\"",
+      "\"object\"",
+      "\"null\"",
+      "\"undefined\""
+    ],
+    "correct_option": 1,
+    "explanation": "typeof null returns \"object\". It is a well-known historical bug in JavaScript.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "JavaScript",
+    "number": 3,
+    "question": "What is the result of 0.1 + 0.2 === 0.3?",
+    "options": [
+      "true",
+      "undefined",
+      "false",
+      "It throws an error"
+    ],
+    "correct_option": 2,
+    "explanation": "Floating-point numbers are not exact: 0.1 + 0.2 equals 0.30000000000000004.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "JavaScript",
+    "number": 4,
+    "question": "What is the difference between == and ===?",
+    "options": [
+      "=== works only with strings",
+      "== compares without type conversion",
+      "=== compares without type conversion",
+      "There is no difference"
+    ],
+    "correct_option": 2,
+    "explanation": "== converts types before comparing (1 == '1' is true); === also compares types (1 === '1' is false).",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "JavaScript",
+    "number": 5,
+    "question": "What is a closure?",
+    "options": [
+      "A private class method",
+      "A way to end a loop",
+      "A function that remembers variables from its outer scope",
+      "A function that closes the browser tab"
+    ],
+    "correct_option": 2,
+    "explanation": "A closure is a function that keeps access to variables of the outer function even after the outer function has finished.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "JavaScript",
+    "number": 6,
+    "question": "What does Promise.all() do if one of the promises is rejected?",
+    "options": [
+      "Ignores the rejected promise",
+      "Rejects immediately with that error",
+      "Waits and returns only successful results",
+      "Retries the rejected promise"
+    ],
+    "correct_option": 1,
+    "explanation": "Promise.all() rejects as soon as any promise rejects. Promise.allSettled() waits for all of them.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "JavaScript",
+    "number": 7,
+    "question": "Which callback runs first: setTimeout(fn, 0) or Promise.resolve().then(fn)?",
+    "options": [
+      "setTimeout",
+      "Promise.then",
+      "They run at the same time",
+      "It is random"
+    ],
+    "correct_option": 1,
+    "explanation": "Promise callbacks are microtasks and run before macrotasks such as setTimeout.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "JavaScript",
+    "number": 8,
+    "question": "What does Array.prototype.map() return?",
+    "options": [
+      "A new array with the results of the callback",
+      "undefined",
+      "The first matching element",
+      "The original array, changed"
+    ],
+    "correct_option": 0,
+    "explanation": "map() creates a new array and does not change the original one.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "JavaScript",
+    "number": 9,
+    "question": "What is hoisting?",
+    "options": [
+      "Copying an object",
+      "Loading scripts asynchronously",
+      "Moving declarations to the top of their scope",
+      "Deleting unused variables"
+    ],
+    "correct_option": 2,
+    "explanation": "Declarations are processed before the code runs: var becomes undefined, while let and const stay in the temporal dead zone until declared.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "JavaScript",
+    "number": 10,
+    "question": "What does this refer to inside an arrow function?",
+    "options": [
+      "this of the surrounding scope",
+      "Always the global object",
+      "The object that calls the function",
+      "The arrow function itself"
+    ],
+    "correct_option": 0,
+    "explanation": "Arrow functions do not have their own this; they take it from the scope where they were created.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "React",
+    "number": 1,
+    "question": "What is JSX?",
+    "options": [
+      "A syntax extension that looks like HTML inside JavaScript",
+      "A CSS framework",
+      "A new programming language",
+      "A database for React"
+    ],
+    "correct_option": 0,
+    "explanation": "JSX lets you write markup in JavaScript; it is compiled into regular function calls.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "React",
+    "number": 2,
+    "question": "Which hook adds state to a function component?",
+    "options": [
+      "useEffect",
+      "useState",
+      "useRef",
+      "useMemo"
+    ],
+    "correct_option": 1,
+    "explanation": "useState returns the current value and a function to update it.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "React",
+    "number": 3,
+    "question": "When does useEffect with an empty dependency array [] run?",
+    "options": [
+      "On every render",
+      "Only after the first render",
+      "Before the first render",
+      "Never"
+    ],
+    "correct_option": 1,
+    "explanation": "With [] the effect runs once after the component is mounted, and its cleanup runs on unmount.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "React",
+    "number": 4,
+    "question": "Why do list items need a key prop?",
+    "options": [
+      "To style them",
+      "To help React identify which items changed between renders",
+      "To make items clickable",
+      "To sort the list"
+    ],
+    "correct_option": 1,
+    "explanation": "Keys let React match items between renders and update only what changed.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "React",
+    "number": 5,
+    "question": "What are props?",
+    "options": [
+      "Global variables",
+      "Data that a component changes by itself",
+      "Read-only data passed from a parent component",
+      "CSS properties"
+    ],
+    "correct_option": 2,
+    "explanation": "Props are inputs of a component; a component must not change its own props.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "React",
+    "number": 6,
+    "question": "What happens when a component's state is updated?",
+    "options": [
+      "The state is reset",
+      "Nothing",
+      "The component re-renders",
+      "The page reloads"
+    ],
+    "correct_option": 2,
+    "explanation": "Updating state tells React to render the component again with the new value.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "React",
+    "number": 7,
+    "question": "What is useMemo used for?",
+    "options": [
+      "Making HTTP requests",
+      "Remembering the result of an expensive calculation between renders",
+      "Creating refs to DOM elements",
+      "Storing data in localStorage"
+    ],
+    "correct_option": 1,
+    "explanation": "useMemo recalculates a value only when its dependencies change. It should be used for expensive calculations, not everywhere.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "React",
+    "number": 8,
+    "question": "What is a controlled component?",
+    "options": [
+      "A component created with a class",
+      "A component without state",
+      "A form element whose value is stored in React state",
+      "A component that cannot be changed"
+    ],
+    "correct_option": 2,
+    "explanation": "In a controlled component the input value comes from state and is updated through onChange.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "React",
+    "number": 9,
+    "question": "How can a child component send data to its parent?",
+    "options": [
+      "By changing the parent's props",
+      "By calling a function that the parent passed as a prop",
+      "It is impossible",
+      "By using document.getElementById"
+    ],
+    "correct_option": 1,
+    "explanation": "The parent passes a callback as a prop, and the child calls it with the data.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "React",
+    "number": 10,
+    "question": "What is the virtual DOM?",
+    "options": [
+      "A copy of the browser",
+      "A lightweight in-memory representation of the UI",
+      "A server-side database",
+      "A browser extension"
+    ],
+    "correct_option": 1,
+    "explanation": "React compares the new virtual DOM with the previous one and updates only the changed parts of the real DOM.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "SQL / Databases",
+    "number": 1,
+    "question": "Which SQL command is used to read data from a table?",
+    "options": [
+      "SELECT",
+      "GET",
+      "READ",
+      "FETCH"
+    ],
+    "correct_option": 0,
+    "explanation": "SELECT returns rows from one or more tables.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "SQL / Databases",
+    "number": 2,
+    "question": "What is the difference between WHERE and HAVING?",
+    "options": [
+      "There is no difference",
+      "HAVING works only with JOIN",
+      "HAVING filters groups after GROUP BY",
+      "WHERE filters groups after GROUP BY"
+    ],
+    "correct_option": 2,
+    "explanation": "WHERE filters rows before grouping; HAVING filters the groups created by GROUP BY.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "SQL / Databases",
+    "number": 3,
+    "question": "What does INNER JOIN return?",
+    "options": [
+      "Rows without matches",
+      "All rows from the left table",
+      "Only rows that have matches in both tables",
+      "All rows from both tables"
+    ],
+    "correct_option": 2,
+    "explanation": "INNER JOIN keeps only the rows where the join condition is true in both tables.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "SQL / Databases",
+    "number": 4,
+    "question": "What does LEFT JOIN return?",
+    "options": [
+      "All rows from the right table",
+      "All rows from the left table and matching rows from the right",
+      "Only matching rows",
+      "Only rows without matches"
+    ],
+    "correct_option": 1,
+    "explanation": "Rows from the left table are always kept; if there is no match, the right columns are NULL.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "SQL / Databases",
+    "number": 5,
+    "question": "What is a primary key?",
+    "options": [
+      "A column that links to another table",
+      "A unique, not null identifier of a row",
+      "Any column with numbers",
+      "A password for the database"
+    ],
+    "correct_option": 1,
+    "explanation": "A primary key uniquely identifies each row and cannot be NULL.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "SQL / Databases",
+    "number": 6,
+    "question": "What is a foreign key?",
+    "options": [
+      "An encrypted column",
+      "A key from another database",
+      "A column that references the primary key of another table",
+      "A temporary key"
+    ],
+    "correct_option": 2,
+    "explanation": "A foreign key creates a relationship between tables and keeps the data consistent.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "SQL / Databases",
+    "number": 7,
+    "question": "What is an index used for?",
+    "options": [
+      "To speed up searching",
+      "To delete duplicates",
+      "To encrypt data",
+      "To store backups"
+    ],
+    "correct_option": 0,
+    "explanation": "An index makes reading faster, but it takes extra space and slows down inserts and updates.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "SQL / Databases",
+    "number": 8,
+    "question": "What is normalization?",
+    "options": [
+      "Compressing the database",
+      "Making all values lowercase",
+      "Sorting rows by id",
+      "Organizing data to reduce duplication"
+    ],
+    "correct_option": 3,
+    "explanation": "Normalization splits data into related tables so the same information is not stored many times.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "SQL / Databases",
+    "number": 9,
+    "question": "What does COUNT(*) return?",
+    "options": [
+      "The number of columns",
+      "The number of rows",
+      "The largest value",
+      "The sum of all values"
+    ],
+    "correct_option": 1,
+    "explanation": "COUNT(*) counts rows, including rows with NULL values.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "SQL / Databases",
+    "number": 10,
+    "question": "How does MongoDB store data?",
+    "options": [
+      "In documents inside collections",
+      "In spreadsheets",
+      "In plain text files",
+      "In tables and rows"
+    ],
+    "correct_option": 0,
+    "explanation": "MongoDB is a document database: data is stored as BSON documents grouped into collections.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Node.js",
+    "number": 1,
+    "question": "What is Node.js?",
+    "options": [
+      "A programming language",
+      "A database",
+      "A JavaScript framework for the browser",
+      "A runtime for running JavaScript outside the browser"
+    ],
+    "correct_option": 3,
+    "explanation": "Node.js runs JavaScript on the server using the V8 engine.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Node.js",
+    "number": 2,
+    "question": "How does Node.js handle input/output operations?",
+    "options": [
+      "It blocks until each operation finishes",
+      "It uses a non-blocking event loop",
+      "It does not support I/O",
+      "It creates a new process for each request"
+    ],
+    "correct_option": 1,
+    "explanation": "Node.js starts I/O operations and continues working; results are handled by the event loop.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Node.js",
+    "number": 3,
+    "question": "What is npm?",
+    "options": [
+      "A testing library",
+      "A code editor",
+      "A web server",
+      "A package manager for Node.js"
+    ],
+    "correct_option": 3,
+    "explanation": "npm installs packages and runs project scripts from package.json.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Node.js",
+    "number": 4,
+    "question": "Which file stores the dependencies and scripts of a Node.js project?",
+    "options": [
+      "package.json",
+      "index.js",
+      "node_modules",
+      ".env"
+    ],
+    "correct_option": 0,
+    "explanation": "package.json describes the project: name, scripts and dependencies.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Node.js",
+    "number": 5,
+    "question": "How do you import a module using CommonJS?",
+    "options": [
+      "include('x')",
+      "import x from 'x'",
+      "using x",
+      "require('x')"
+    ],
+    "correct_option": 3,
+    "explanation": "CommonJS uses require(); ES modules use the import statement.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Node.js",
+    "number": 6,
+    "question": "What is middleware in Express?",
+    "options": [
+      "A type of HTTP status",
+      "A function with (req, res, next) that runs during request processing",
+      "A database driver",
+      "A front-end component"
+    ],
+    "correct_option": 1,
+    "explanation": "Middleware can change the request or response, end it, or pass control on with next().",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Node.js",
+    "number": 7,
+    "question": "What does process.env contain?",
+    "options": [
+      "The project dependencies",
+      "Logged errors",
+      "The list of open files",
+      "Environment variables"
+    ],
+    "correct_option": 3,
+    "explanation": "process.env is used for settings such as database URLs and secret keys.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Node.js",
+    "number": 8,
+    "question": "What does await do inside an async function?",
+    "options": [
+      "Creates a new thread",
+      "Blocks the whole program",
+      "Pauses the function until the promise is settled",
+      "Cancels the promise"
+    ],
+    "correct_option": 2,
+    "explanation": "await pauses only the current async function; the event loop keeps working.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Node.js",
+    "number": 9,
+    "question": "Which built-in module is used to work with files?",
+    "options": [
+      "path",
+      "http",
+      "os",
+      "fs"
+    ],
+    "correct_option": 3,
+    "explanation": "The fs module reads, writes and deletes files.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  },
+  {
+    "topic": "Node.js",
+    "number": 10,
+    "question": "Which HTTP status code means 'Not Found'?",
+    "options": [
+      "404",
+      "500",
+      "401",
+      "200"
+    ],
+    "correct_option": 0,
+    "explanation": "404 means the requested resource does not exist.",
+    "source": "Inspired by DevLovers (https://www.devlovers.net)"
+  }
+]
